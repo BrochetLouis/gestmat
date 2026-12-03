@@ -40,4 +40,19 @@ class MaterielRepository extends ServiceEntityRepository
 //            ->getOneOrNullResult()
 //        ;
 //    }
+
+    public function findAvecCategorie(string $q = ''): array
+    {
+        $qb = $this->createQueryBuilder('m')
+            ->leftJoin('m.categorie', 'c')
+            ->addSelect('c')
+            ->orderBy('m.nom', 'ASC');
+
+        if ($q !== '') {
+            $qb->andWhere('m.nom LIKE :q')
+                ->setParameter('q', '%' . $q . '%');
+        }
+
+        return $qb->getQuery()->getResult();
+    }
 }

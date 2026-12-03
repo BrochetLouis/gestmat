@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ materiel.nom }} - {{ parent() }}{% endblock %}
+
+{% block body %}
+    <h1>{{ materiel.nom }}</h1>
+    <ul>
+        <li>Référence : {{ materiel.reference }}</li>
+        <li>Catégorie : <a href="{{ path('app_materiel_categorie', {id: materiel.categorie.id}) }}">{{ materiel.categorie.nom }}</a></li>
+        <li>Date d'achat : {{ materiel.dateAchat ? materiel.dateAchat|date('d/m/Y') : 'Inconnue' }}</li>
+    </ul>
+    <p>{{ materiel.description|default('Aucune description.') }}</p>
+    <a href="{{ path('app_materiel_index') }}" class="btn btn-secondary">Retour au catalogue</a>
+{% endblock %}
