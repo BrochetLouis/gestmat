@@ -16,7 +16,11 @@
 
     <table class="table table-striped">
         <thead>
-            <tr><th>Référence</th><th>Nom</th><th>Catégorie</th></tr>
+            <tr>
+                <th>Référence</th>
+                <th>Nom</th>
+                <th>Catégorie</th>
+            </tr>
         </thead>
         <tbody>
         {% for materiel in materiels %}
@@ -26,7 +30,9 @@
                 <td><a href="{{ path('app_materiel_categorie', {id: materiel.categorie.id}) }}">{{ materiel.categorie.nom }}</a></td>
             </tr>
         {% else %}
-            <tr><td colspan="3">Aucun matériel trouvé.</td></tr>
+            <tr>
+                <td colspan="3">Aucun matériel trouvé.</td>
+            </tr>
         {% endfor %}
         </tbody>
     </table>

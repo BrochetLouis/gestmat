@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ categorie.nom }} - {{ parent() }}{% endblock %}
+
+{% block body %}
+    <h1>{{ categorie.nom }}</h1>
+    <p>{{ categorie.materiels|length }} matériel(s)</p>
+    <ul>
+        {% for materiel in categorie.materiels %}
+            <li><a href="{{ path('app_materiel_show', {id: materiel.id}) }}">{{ materiel.nom }}</a></li>
+        {% endfor %}
+    </ul>
+    <a href="{{ path('app_materiel_index') }}" class="btn btn-secondary">Retour au catalogue</a>
+{% endblock %}
