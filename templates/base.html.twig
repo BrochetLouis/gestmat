@@ -19,6 +19,17 @@
                 <a class="navbar-brand" href="{{ path('app_home') }}">GestMat</a>
                 <div class="navbar-nav me-auto">
                     <a class="nav-link" href="{{ path('app_materiel_index') }}">Matériel</a>
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <a class="nav-link" href="{{ path('app_categorie_index') }}">Catégories</a>
+                    {% endif %}
+                </div>
+                <div class="navbar-nav ms-auto">
+                    {% if app.user %}
+                        <span class="navbar-text me-3">{{ app.user.userIdentifier }}</span>
+                        <a class="nav-link" href="{{ path('app_logout') }}">Déconnexion</a>
+                    {% else %}
+                        <a class="nav-link" href="{{ path('app_login') }}">Connexion</a>
+                    {% endif %}
                 </div>
             </div>
         </nav>

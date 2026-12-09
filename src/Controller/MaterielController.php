@@ -11,6 +11,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/materiels', name: 'app_materiel_')]
 class MaterielController extends AbstractController
@@ -27,6 +28,7 @@ class MaterielController extends AbstractController
     }
 
     #[Route('/nouveau', name: 'new', methods: ['GET', 'POST'])]
+    #[IsGranted('ROLE_GESTIONNAIRE')]
     public function new(Request $request, EntityManagerInterface $em): Response
     {
         $materiel = new Materiel();
@@ -62,6 +64,7 @@ class MaterielController extends AbstractController
     }
 
     #[Route('/{id}/modifier', name: 'edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
+    #[IsGranted('ROLE_GESTIONNAIRE')]
     public function edit(Request $request, Materiel $materiel, EntityManagerInterface $em): Response
     {
         $form = $this->createForm(MaterielType::class, $materiel);
@@ -82,6 +85,7 @@ class MaterielController extends AbstractController
     }
 
     #[Route('/{id}/supprimer', name: 'delete', requirements: ['id' => '\d+'], methods: ['POST'])]
+    #[IsGranted('ROLE_GESTIONNAIRE')]
     public function delete(Request $request, Materiel $materiel, EntityManagerInterface $em): Response
     {
         $jeton = $request->getPayload()->getString('_token');

@@ -36,5 +36,8 @@
         {% endfor %}
         </tbody>
     </table>
-    <a href="{{ path('app_materiel_new') }}" class="btn btn-primary">Ajouter un matériel</a>
+
+    {% if is_granted('ROLE_GESTIONNAIRE') %}
+        <a href="{{ path('app_materiel_new') }}" class="btn btn-primary">Ajouter un matériel</a>
+    {% endif %}
 {% endblock %}
