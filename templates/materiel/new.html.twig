@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau matériel - {{ parent() }}{% endblock %}
+
+{% block body %}
+    <h1>Nouveau matériel</h1>
+
+    {{ include('materiel/_form.html.twig') }}
+
+    <a href="{{ path('app_materiel_index') }}" class="btn btn-secondary mt-3">Retour au catalogue</a>
+{% endblock %}

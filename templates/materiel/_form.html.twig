@@ -1,0 +1,8 @@
+{{ form_start(form, {attr: {novalidate: true}}) }}
+    {{ form_row(form.nom) }}
+    {{ form_row(form.reference) }}
+    {{ form_row(form.categorie) }}
+    {{ form_row(form.description) }}
+    {{ form_row(form.dateAchat) }}
+    <button type="submit" class="btn btn-primary">{{ button_label|default('Enregistrer') }}</button>
+{{ form_end(form) }}
