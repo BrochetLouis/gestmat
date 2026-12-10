@@ -21,6 +21,8 @@ class MaterielRepository extends ServiceEntityRepository
         $qb = $this->createQueryBuilder('m')
             ->leftJoin('m.categorie', 'c')
             ->addSelect('c')
+            ->leftJoin('m.prets', 'p')
+            ->addSelect('p')
             ->orderBy('m.nom', 'ASC');
 
         if ($q !== '') {

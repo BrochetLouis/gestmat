@@ -4,6 +4,7 @@ namespace App\DataFixtures;
 
 use App\Entity\Categorie;
 use App\Entity\Materiel;
+use App\Entity\Pret;
 use App\Entity\User;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
@@ -18,6 +19,7 @@ class AppFixtures extends Fixture
 
     public function load(ObjectManager $manager): void
     {
+        $users = [];
         $comptes = [
             ['admin@gestmat.fr', ['ROLE_ADMIN']],
             ['gestion@gestmat.fr', ['ROLE_GESTIONNAIRE']],
@@ -30,6 +32,7 @@ class AppFixtures extends Fixture
             $user->setRoles($roles);
             $user->setPassword($this->hasher->hashPassword($user, 'motdepasse'));
             $manager->persist($user);
+            $users[$email] = $user;
         }
 
         $categories = [];
@@ -55,6 +58,7 @@ class AppFixtures extends Fixture
             ['Kit Raspberry Pi', 'Arduino', 'Pi 4 avec alimentation.', '2025-03-08'],
         ];
 
+        $materiels = [];
         foreach ($donnees as $i => [$nom, $nomCategorie, $description, $date]) {
             $materiel = new Materiel();
             $materiel->setNom($nom);
@@ -63,7 +67,33 @@ class AppFixtures extends Fixture
             $materiel->setDescription($description);
             $materiel->setDateAchat($date !== null ? new \DateTimeImmutable($date) : null);
             $manager->persist($materiel);
+            $materiels[] = $materiel;
         }
+
+        // Un prêt rendu
+        $pret = new Pret();
+        $pret->setMateriel($materiels[0]);
+        $pret->setEmprunteur($users['eleve@gestmat.fr']);
+        $pret->setDateDebut(new \DateTimeImmutable('-30 days'));
+        $pret->setDateRetourPrevue(new \DateTimeImmutable('-23 days'));
+        $pret->setDateRetour(new \DateTimeImmutable('-24 days'));
+        $manager->persist($pret);
+
+        // Un prêt en cours
+        $pret = new Pret();
+        $pret->setMateriel($materiels[1]);
+        $pret->setEmprunteur($users['eleve2@gestmat.fr']);
+        $pret->setDateDebut(new \DateTimeImmutable('-2 days'));
+        $pret->setDateRetourPrevue(new \DateTimeImmutable('+5 days'));
+        $manager->persist($pret);
+
+        // Un prêt en retard (retour prévu dépassé, pas rendu)
+        $pret = new Pret();
+        $pret->setMateriel($materiels[3]);
+        $pret->setEmprunteur($users['eleve@gestmat.fr']);
+        $pret->setDateDebut(new \DateTimeImmutable('-20 days'));
+        $pret->setDateRetourPrevue(new \DateTimeImmutable('-6 days'));
+        $manager->persist($pret);
 
         $manager->flush();
     }

@@ -3,7 +3,14 @@
 {% block title %}{{ materiel.nom }} - {{ parent() }}{% endblock %}
 
 {% block body %}
-    <h1>{{ materiel.nom }}</h1>
+    <h1>
+        {{ materiel.nom }}
+        {% if materiel.estDisponible %}
+            <span class="badge text-bg-success fs-6">Disponible</span>
+        {% else %}
+            <span class="badge text-bg-danger fs-6">Emprunté</span>
+        {% endif %}
+    </h1>
     <ul>
         <li>Référence : {{ materiel.reference }}</li>
         <li>Catégorie : <a href="{{ path('app_materiel_categorie', {id: materiel.categorie.id}) }}">{{ materiel.categorie.nom }}</a></li>
@@ -14,6 +21,9 @@
     <a href="{{ path('app_materiel_index') }}" class="btn btn-secondary">Retour au catalogue</a>
 
     {% if is_granted('ROLE_GESTIONNAIRE') %}
+        {% if materiel.estDisponible %}
+            <a href="{{ path('app_pret_new', {id: materiel.id}) }}" class="btn btn-success">Prêter</a>
+        {% endif %}
         <a href="{{ path('app_materiel_edit', {id: materiel.id}) }}" class="btn btn-primary">Modifier</a>
 
         <form method="post" action="{{ path('app_materiel_delete', {id: materiel.id}) }}" class="mt-3"
@@ -21,5 +31,42 @@
             <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ materiel.id) }}">
             <button type="submit" class="btn btn-danger">Supprimer</button>
         </form>
+
+        <h2 class="h4 mt-4">Historique des prêts</h2>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Emprunteur</th>
+                    <th>Début</th>
+                    <th>Retour prévu</th>
+                    <th>Retour</th>
+                    <th>État</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for pret in materiel.prets %}
+                <tr>
+                    <td>{{ pret.emprunteur.email }}</td>
+                    <td>{{ pret.dateDebut|date('d/m/Y') }}</td>
+                    <td>{{ pret.dateRetourPrevue|date('d/m/Y') }}</td>
+                    <td>{{ pret.dateRetour ? pret.dateRetour|date('d/m/Y') : '-' }}</td>
+                    <td>{{ pret.etat }}</td>
+                    <td>
+                        {% if pret.dateRetour is null %}
+                            <form method="post" action="{{ path('app_pret_retour', {id: pret.id}) }}">
+                                <input type="hidden" name="_token" value="{{ csrf_token('retour' ~ pret.id) }}">
+                                <button type="submit" class="btn btn-sm btn-warning">Enregistrer le retour</button>
+                            </form>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="6">Aucun prêt pour ce matériel.</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
     {% endif %}
 {% endblock %}

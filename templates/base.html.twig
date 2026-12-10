@@ -19,6 +19,9 @@
                 <a class="navbar-brand" href="{{ path('app_home') }}">GestMat</a>
                 <div class="navbar-nav me-auto">
                     <a class="nav-link" href="{{ path('app_materiel_index') }}">Matériel</a>
+                    {% if app.user %}
+                        <a class="nav-link" href="{{ path('app_pret_index') }}">Mes prêts</a>
+                    {% endif %}
                     {% if is_granted('ROLE_ADMIN') %}
                         <a class="nav-link" href="{{ path('app_categorie_index') }}">Catégories</a>
                     {% endif %}
